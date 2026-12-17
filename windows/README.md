@@ -4,17 +4,19 @@ This directory runs MyNVR natively on Windows, without Docker or WSL.
 
 - `setup.ps1` sets up a checkout: the Python environment, ffmpeg, go2rtc, the
   bundled detection models and the web UI.
-- `frigate_win` is the Windows runtime. Its launcher starts and supervises
-  MyNVR and go2rtc, which s6-overlay does in the container image. Its gateway
-  takes the place of nginx: it serves the web UI, checks authentication, proxies
-  the API, websockets and streams, and serves recordings as HLS.
+- `mynvr` is the Windows runtime, written in Rust. It builds `MyNVR.exe` and
+  `MyNVRConsole.exe`. Their launcher starts and supervises MyNVR and go2rtc,
+  which s6-overlay does in the container image. Their gateway takes the place
+  of nginx: it serves the web UI, checks authentication, proxies the API,
+  websockets and streams, and serves recordings as HLS.
+- `frigate_win` has the Python helper that writes the go2rtc config.
 - `requirements-windows.txt` and `requirements-windows-nodeps.txt` are the
   Python requirements. The first file lists how they differ from the Docker
   image.
 - `build_standalone.ps1` builds a folder with `MyNVR.exe` that runs MyNVR
   on computers without Python or a checkout (see
-  [Standalone folder](#standalone-folder)). `standalone` has the script in
-  `MyNVR.exe` and `MyNVRConsole.exe`, and the README of that folder.
+  [Standalone folder](#standalone-folder)). `standalone` has the README of
+  that folder.
 
 This port is not supported by the MyNVR project. Please do not report
 problems with it to the MyNVR maintainers.
@@ -65,8 +67,17 @@ skipped, so the script can be run again at any time.
 
 ## Running
 
+Build the programs once, and again after changing `windows\mynvr`. This needs
+Rust from <https://rustup.rs>:
+
 ```powershell
-.venv\Scripts\python.exe -m frigate_win
+cargo build --release --manifest-path windows\mynvr\Cargo.toml
+```
+
+Then start MyNVR:
+
+```powershell
+windows\mynvr\target\release\MyNVRConsole.exe
 ```
 
 The web UI is at <https://localhost:8971>, and on the same port of this
@@ -83,7 +94,7 @@ To stop MyNVR, press Ctrl+C in its console or close the console window, or
 run this from another prompt:
 
 ```powershell
-.venv\Scripts\python.exe -m frigate_win stop
+windows\mynvr\target\release\MyNVRConsole.exe stop
 ```
 
 `stop` waits up to 180 seconds for MyNVR to finish (`--wait <seconds>`
@@ -96,11 +107,11 @@ without a window of its own, so after the console window is closed MyNVR
 still stops this way in the background. Until it has, starting it again fails
 with "MyNVR is already running or still stopping".
 
-To run MyNVR in the background instead, without a console, start it with
-`pythonw.exe`:
+To run MyNVR in the background instead, without a console, start
+`MyNVR.exe`:
 
 ```powershell
-.venv\Scripts\pythonw.exe -m frigate_win tray
+windows\mynvr\target\release\MyNVR.exe
 ```
 
 It shows a camera icon next to the clock. Clicking the icon opens the web UI,
@@ -119,7 +130,7 @@ the power settings.
 
 Everything MyNVR writes is in `C:\ProgramData\MyNVR` unless an environment
 variable moves it. The variables must be set for the process that starts
-`frigate_win`.
+`MyNVR.exe` or `MyNVRConsole.exe`.
 
 | Container path                  | Windows default                 | Variable             |
 | ------------------------------- | ------------------------------- | -------------------- |
@@ -134,7 +145,7 @@ For example, to keep recordings on another drive:
 
 ```powershell
 $env:FRIGATE_MEDIA_DIR = "D:\MyNVR\media"
-.venv\Scripts\python.exe -m frigate_win
+windows\mynvr\target\release\MyNVRConsole.exe
 ```
 
 Logs are in `C:\ProgramData\MyNVR\shm\logs\<service>\current`, where the
@@ -224,14 +235,14 @@ in an elevated PowerShell from the root of the checkout:
 
 ```powershell
 $repo = (Get-Location).Path
-$action = New-ScheduledTaskAction -Execute "$repo\.venv\Scripts\pythonw.exe" -Argument "-m frigate_win" -WorkingDirectory $repo
+$action = New-ScheduledTaskAction -Execute "$repo\windows\mynvr\target\release\MyNVR.exe" -Argument "run" -WorkingDirectory $repo
 $trigger = New-ScheduledTaskTrigger -AtStartup
 $settings = New-ScheduledTaskSettingsSet -ExecutionTimeLimit ([TimeSpan]::Zero) -RestartCount 3 -RestartInterval (New-TimeSpan -Minutes 1) -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
 $principal = New-ScheduledTaskPrincipal -UserId "SYSTEM" -LogonType ServiceAccount -RunLevel Highest
 Register-ScheduledTask -TaskName "MyNVR" -Action $action -Trigger $trigger -Settings $settings -Principal $principal
 ```
 
-Stop it with `.venv\Scripts\python.exe -m frigate_win stop` from an elevated
+Stop it with `windows\mynvr\target\release\MyNVRConsole.exe stop` from an elevated
 prompt, which waits until MyNVR has stopped. `Stop-ScheduledTask` may end the
 processes before MyNVR finishes the recordings it is writing. The files the
 task creates belong to SYSTEM, so to run MyNVR by hand afterwards, use an
@@ -259,10 +270,8 @@ powershell -ExecutionPolicy Bypass -File windows\build_standalone.ps1 -Zip
 
 The script downloads nothing. It copies the Python that `.venv` was created
 with, the packages in `.venv`, MyNVR, ffmpeg, go2rtc, the models and the web
-UI into `dist\MyNVR`, compiles the Python files, and makes `MyNVR.exe` and
-`MyNVRConsole.exe` the way pip makes the commands it installs, from the
-script launchers that come with pip and a small script,
-`standalone\frigate_exe.py`. `-Zip` also
+UI into `dist\MyNVR`, compiles the Python files, and builds `MyNVR.exe` and
+`MyNVRConsole.exe` from `windows\mynvr` with cargo. `-Zip` also
 packs the folder into `dist\MyNVR-<version>-windows-x64.zip`, and
 `-Output <directory>` builds in another directory than `dist`. The folder takes
 about 3 GB, the zip file about 1 GB. Building again replaces the earlier build,
@@ -270,12 +279,10 @@ so stop MyNVR first if it runs from it.
 
 Copy or unzip the folder to a short path, such as `C:\MyNVR`. Some files of
 the Python packages have long paths, and Windows limits paths to 260 characters
-unless long paths are enabled. Then double-click `MyNVR.exe`, which runs
-`pythonw.exe -m frigate_win tray` with the Python in the folder: MyNVR runs
-in the background with an icon next to the clock. `MyNVRConsole.exe` runs
-`python -m frigate_win` and passes its arguments on, so [Running](#running)
-applies with `C:\MyNVR\MyNVRConsole.exe` in place of
-`.venv\Scripts\python.exe -m frigate_win`, for example
+unless long paths are enabled. Then double-click `MyNVR.exe`: MyNVR runs in
+the background with an icon next to the clock, with the Python in the folder.
+[Running](#running) applies with `C:\MyNVR\MyNVRConsole.exe` in place of
+`windows\mynvr\target\release\MyNVRConsole.exe`, for example
 `C:\MyNVR\MyNVRConsole.exe stop`. When MyNVR exits with an error, the
 console window of `MyNVRConsole.exe` stays open until Enter is pressed, and
 `MyNVR.exe` shows the error in a message box. MyNVR keeps its data in
@@ -287,11 +294,11 @@ For the scheduled task in
 action like this:
 
 ```powershell
-$action = New-ScheduledTaskAction -Execute "C:\MyNVR\python\pythonw.exe" -Argument "-m frigate_win" -WorkingDirectory "C:\MyNVR\app"
+$action = New-ScheduledTaskAction -Execute "C:\MyNVR\MyNVR.exe" -Argument "run" -WorkingDirectory "C:\MyNVR"
 ```
 
 The first time MyNVR starts, Windows Firewall asks whether to allow
-`python.exe` and `go2rtc.exe`, and allowing them on private networks opens
+`MyNVRConsole.exe` and `go2rtc.exe`, and allowing them on private networks opens
 their ports. MyNVR started by a scheduled task cannot ask, so add the rules
 that `setup.ps1 -AddFirewallRules` adds from an elevated PowerShell:
 
@@ -311,7 +318,7 @@ meant for your own computers.
   cameras with an NVIDIA preset, where it comes from NVML, which is untested on
   Windows.
 - When Windows shuts down, MyNVR may be ended without finishing the
-  recording segments it is writing. The icon of `frigate_win tray` asks
+  recording segments it is writing. The icon of `MyNVR.exe` asks
   MyNVR to stop first and waits up to 30 seconds, but Windows may end the
-  services sooner. Stop MyNVR first with `frigate_win stop` when you can.
+  services sooner. Stop MyNVR first with `MyNVRConsole.exe stop` when you can.
 - Only one MyNVR can run on a computer at a time.

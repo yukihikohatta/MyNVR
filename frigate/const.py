@@ -18,7 +18,7 @@ def _windows_dir(env_var: str, default: str) -> str:
 if IS_WINDOWS:
     # There is no container filesystem on Windows, so the directories that are
     # volume mounts in Docker are configured with environment variables. The
-    # Windows launcher (windows/frigate_win) sets these for every service.
+    # Windows launcher (windows/mynvr) sets these for every service.
     INSTALL_DIR = _windows_dir(
         "FRIGATE_INSTALL_DIR", os.path.dirname(os.path.dirname(__file__))
     )

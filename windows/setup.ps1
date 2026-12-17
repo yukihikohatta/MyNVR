@@ -183,7 +183,8 @@ function Install-PythonEnvironment {
     Invoke-Checked $VenvPython @("-m", "pip", "install", "-r", (Join-Path $PSScriptRoot "requirements-windows.txt"))
     Invoke-Checked $VenvPython @("-m", "pip", "install", "--no-deps", "-r", (Join-Path $PSScriptRoot "requirements-windows-nodeps.txt"))
 
-    # lets "python -m frigate" and "python -m frigate_win" run from anywhere
+    # lets "python -m frigate" and "python -m frigate_win.go2rtc_config" run
+    # from anywhere
     $sitePackages = Get-NativeOutput $VenvPython @("-c", "import sysconfig; print(sysconfig.get_paths()['purelib'])")
     Write-Utf8File (Join-Path $sitePackages "frigate-windows.pth") @($Repo, $PSScriptRoot)
 }
@@ -439,7 +440,9 @@ if ($AddFirewallRules) {
 }
 
 Write-Host ""
-Write-Host "MyNVR is set up. Start it with:" -ForegroundColor Green
-Write-Host "    $VenvPython -m frigate_win"
+Write-Host "MyNVR is set up. Build its programs with Rust (https://rustup.rs):" -ForegroundColor Green
+Write-Host "    cargo build --release --manifest-path windows\mynvr\Cargo.toml"
+Write-Host "Then start it with:"
+Write-Host "    windows\mynvr\target\release\MyNVRConsole.exe"
 Write-Host "Then open https://localhost:8971 and sign in as admin with the password"
 Write-Host "printed in the MyNVR log. See windows\README.md for details."

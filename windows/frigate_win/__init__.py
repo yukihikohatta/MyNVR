@@ -1,8 +1,6 @@
-"""Runs MyNVR natively on Windows.
+"""Python helpers of the Windows layer of MyNVR.
 
-In the container image s6-overlay supervises MyNVR, go2rtc and nginx. This
-package provides the Windows equivalents: a launcher that supervises the
-services, and a gateway that serves the web UI, proxies the API and streams,
-checks authentication and generates HLS playlists for recordings like nginx
-with the vod module does.
+The launcher, the gateway and the icon next to the clock are the Rust crate
+in windows/mynvr. They run "python -m frigate_win.go2rtc_config" to write the
+go2rtc config, which needs MyNVR's config code.
 """

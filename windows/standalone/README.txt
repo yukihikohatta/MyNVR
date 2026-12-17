@@ -41,8 +41,7 @@ What is where
 
 MyNVR.exe         Runs MyNVR in the background with an icon next to the
                     clock.
-MyNVRConsole.exe  Runs "python -m frigate_win" with the Python in this folder
-                    and passes its arguments on.
+MyNVRConsole.exe  Runs MyNVR in a console. "MyNVRConsole.exe stop" stops it.
 app                 MyNVR, its Windows runtime, ffmpeg, go2rtc, the detection
                     models and the web UI.
 python              Python 3.13 and the Python packages that MyNVR uses.
@@ -57,7 +56,7 @@ long paths are enabled.
 
 app\windows\README.md describes the Windows port: configuration notes, network
 ports, environment variables, certificates, and how to start MyNVR with
-Windows. Where it runs ".venv\Scripts\python.exe -m frigate_win", run
+Windows. Where it runs "windows\mynvr\target\release\MyNVRConsole.exe", run
 MyNVRConsole.exe instead.
 
 

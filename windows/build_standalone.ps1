@@ -8,8 +8,8 @@ Copies the Python that .venv was created with, the packages installed in .venv,
 MyNVR and its Windows runtime, ffmpeg, go2rtc, the bundled detection models
 and the built web UI into the MyNVR folder of the output directory. Then it
 compiles the Python files and builds MyNVR.exe, which runs MyNVR in the
-background with an icon next to the clock, and MyNVRConsole.exe, which runs
-"python -m frigate_win" with the Python in the folder. An earlier build in the
+background with an icon next to the clock, and MyNVRConsole.exe, which runs it
+in a console, from the Rust crate in windows\mynvr. An earlier build in the
 output directory is replaced.
 
 Run windows\setup.ps1 first: this script uses what it set up and downloads
@@ -274,38 +274,18 @@ function Copy-MyNVR {
 
 function Build-Launchers {
     Write-Step "MyNVR.exe and MyNVRConsole.exe"
-    # Both are built like the commands that pip installs, from the script
-    # launchers of distlib that come with pip. Antivirus programs know them,
-    # but may delete a new program that only starts another one. MyNVR.exe
-    # has no console, like the GUI commands of pip, and runs pythonw.exe, which
-    # shows an icon next to the clock. MyNVRConsole.exe runs python.exe in a
-    # console.
-    $launchers = @(
-        @{ Name = "MyNVR.exe"; Stub = "w64.exe"; Python = "pythonw.exe" },
-        @{ Name = "MyNVRConsole.exe"; Stub = "t64.exe"; Python = "python.exe" }
-    )
-
-    # The launcher runs the zip file at its end with the program in the shebang
-    # line, where <launcher_dir> stands for the folder of the launcher.
-    $build = @'
-import io, sys, zipfile
-stub, python, source, target = sys.argv[1:]
-archive = io.BytesIO()
-with zipfile.ZipFile(archive, 'w') as zip_file:
-    zip_file.write(source, '__main__.py')
-with open(stub, 'rb') as file:
-    launcher = file.read()
-shebang = '#!<launcher_dir>\\python\\' + python + '\r\n'
-with open(target, 'wb') as file:
-    file.write(launcher + shebang.encode() + archive.getvalue())
-'@
-    $source = Join-Path $PSScriptRoot "standalone\frigate_exe.py"
-    foreach ($launcher in $launchers) {
-        $stub = Join-Path $SitePackages "pip\_vendor\distlib\$($launcher.Stub)"
-        if (-not (Test-Path -LiteralPath $stub)) {
-            throw "The script launcher of pip was not found at $stub"
-        }
-        Invoke-Checked (Join-Path $FolderPython "python.exe") @("-I", "-c", $build, $stub, $launcher.Python, $source, (Join-Path $Folder $launcher.Name))
+    # Both are built from the Rust crate in windows\mynvr. MyNVR.exe has no
+    # console and shows an icon next to the clock, MyNVRConsole.exe runs MyNVR
+    # in a console. They start the Python in the folder for MyNVR's core.
+    $cargo = Get-Command cargo -ErrorAction SilentlyContinue
+    $cargo = if ($cargo) { $cargo.Source } else { Join-Path $env:USERPROFILE ".cargo\bin\cargo.exe" }
+    if (-not (Test-Path -LiteralPath $cargo)) {
+        throw "cargo was not found. Install Rust from https://rustup.rs"
+    }
+    $manifest = Join-Path $PSScriptRoot "mynvr\Cargo.toml"
+    Invoke-Checked $cargo @("build", "--release", "--locked", "--manifest-path", $manifest)
+    foreach ($name in "MyNVR.exe", "MyNVRConsole.exe") {
+        Copy-Item (Join-Path $PSScriptRoot "mynvr\target\release\$name") (Join-Path $Folder $name)
     }
 }
 
@@ -337,7 +317,7 @@ for name in sys.argv[2:]:
         sys.exit(name + ' was loaded from ' + path)
 print('    loaded ' + ', '.join(sys.argv[2:]))
 '@
-    $modules = @("frigate.app", "frigate_win.launcher", "frigate_win.tray", "frigate_win.gateway", "numpy", "cv2", "openvino", "onnxruntime", "ai_edge_litert.interpreter", "win32api")
+    $modules = @("frigate.app", "frigate_win.go2rtc_config", "numpy", "cv2", "openvino", "onnxruntime", "ai_edge_litert.interpreter", "win32api")
     Invoke-Checked (Join-Path $FolderPython "python.exe") (@("-I", "-c", $check, $Folder) + $modules)
 }
 
