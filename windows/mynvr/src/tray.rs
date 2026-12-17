@@ -528,7 +528,15 @@ impl TrayIcon {
             );
         }
 
-        unsafe { DestroyWindow(self.hwnd) };
+        // the icon is borrowed here, so WM_DESTROY, which DestroyWindow sends
+        // at once, gets the default handling: remove the icon and end the
+        // message loop now
+        let data = self.icon_data(0);
+        unsafe {
+            Shell_NotifyIconW(NIM_DELETE, &data);
+            PostQuitMessage(0);
+            DestroyWindow(self.hwnd);
+        }
     }
 
     /// Handle a message of the window, None for the default handling.
