@@ -1,0 +1,37 @@
+.DS_Store
+__pycache__
+.mypy_cache
+*.swp
+debug
+.claude/*
+.mcp.json
+.vscode/*
+!.vscode/launch.json
+config/*
+!config/*.example
+models
+*.mp4
+*.db
+*.db-*
+*.csv
+frigate/version.py
+web/build
+web/node_modules
+web/coverage
+web/.env
+core
+!/web/**/*.ts
+.idea/*
+.ipynb_checkpoints
+
+# Auto-generated Docker Compose Generator config files
+docs/src/components/DockerComposeGenerator/config/devices.ts
+docs/src/components/DockerComposeGenerator/config/hardware.ts
+docs/src/components/DockerComposeGenerator/config/ports.ts
+
+# Windows runtime tools downloaded by windows/setup.ps1
+/windows/bin
+# standalone Windows folder built by windows/build_standalone.ps1
+/dist
+# Intel GPU compiler diagnostics, written to the working directory of Frigate
+/kernel.errors.txt

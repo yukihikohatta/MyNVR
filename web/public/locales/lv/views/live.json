@@ -1,0 +1,13 @@
+{
+  "documentTitle": "Tiešraide - MyNVR",
+  "documentTitle.withCamera": "{{camera}} - Tiešraide - MyNVR",
+  "lowBandwidthMode": "Eko režīms",
+  "twoWayTalk": {
+    "enable": "Iespējot divvirzienu saziņu",
+    "disable": "Izslēgt divvirzienu sarunu"
+  },
+  "cameraAudio": {
+    "enable": "Iespējot kameras audio",
+    "disable": "Izslēgt kameras audio"
+  }
+}

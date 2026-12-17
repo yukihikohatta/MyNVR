@@ -1,0 +1,5 @@
+# Installed with `pip install --no-deps -r` after requirements-windows.txt.
+#
+# norfair 2.3 declares numpy < 2, but Python 3.13 needs numpy 2.x and norfair
+# works with it. Its other dependencies are listed in requirements-windows.txt.
+norfair == 2.3.*

@@ -1,0 +1,90 @@
+{
+  "logs": {
+    "type": {
+      "timestamp": "Aikaleima",
+      "tag": "Tagi",
+      "message": "Viesti",
+      "label": "Tyyppi"
+    },
+    "copy": {
+      "label": "Kopioi leikepöydälle",
+      "success": "Lokit kopioitu leikepöydälle",
+      "error": "Lokeja ei voitu kopioida leikepöydälle"
+    },
+    "download": {
+      "label": "Lataa lokit"
+    },
+    "tips": "Lokeja toistetaan palvelimelta",
+    "toast": {
+      "error": {
+        "fetchingLogsFailed": "Virhe noudettaessa lokeja: {{errorMessage}}",
+        "whileStreamingLogs": "Virhe toistettaessa lokeja: {{errorMessage}}"
+      }
+    },
+    "websocket": {
+      "label": "Viestit",
+      "pause": "Pysäytä"
+    }
+  },
+  "documentTitle": {
+    "cameras": "Kameroiden tilastot - MyNVR",
+    "storage": "Tallenteiden tilastot - Fgirage",
+    "general": "Yleiset tilastot - MyNVR",
+    "enrichments": "Rikastetut tilastot - MyNVR",
+    "logs": {
+      "frigate": "Frigaten lokit - MyNVR",
+      "go2rtc": "Go2RTC lokit - MyNVR",
+      "nginx": "Nginx lokit - MyNVR",
+      "websocket": "Viestilokit - MyNVR"
+    }
+  },
+  "title": "Järjestelmä",
+  "metrics": "Järjestelmämittarit",
+  "general": {
+    "hardwareInfo": {
+      "title": "Laitteiston tiedot",
+      "gpuUsage": "GPU:n käyttö",
+      "gpuMemory": "GPU:n muisti",
+      "gpuEncoder": "GPU-enkooderi",
+      "gpuDecoder": "GPU-dekooderi",
+      "gpuInfo": {
+        "vainfoOutput": {
+          "title": "Vainfon tulostus",
+          "returnCode": "Paluuarvo: {{code}}"
+        },
+        "toast": {
+          "success": "Kopioi GPU:n tiedot leikepöydälle"
+        },
+        "copyInfo": {
+          "label": "Kopioi GPU:n tiedot"
+        },
+        "closeInfo": {
+          "label": "Sulje GPU:n tiedot"
+        },
+        "nvidiaSMIOutput": {
+          "driver": "Ajuri: {{driver}}",
+          "title": "Nvidia SMI tuloste",
+          "name": "Nimi: {{name}}",
+          "cudaComputerCapability": "CUDA laskentakapasiteetti: {{cuda_compute}}",
+          "vbios": "VBios-tiedot: {{vbios}}"
+        }
+      }
+    },
+    "detector": {
+      "memoryUsage": "Ilmaiseman muistinkäyttö",
+      "title": "Ilmaisimet",
+      "inferenceSpeed": "Ilmaisimen päättelynopeus",
+      "cpuUsage": "Ilmaisimen CPU-käyttö",
+      "temperature": "Ilmaisimen lämpötila"
+    },
+    "title": "Yleinen"
+  },
+  "enrichments": {
+    "embeddings": {
+      "classification_speed": "{{name}} Luokittelunopeus",
+      "classification_events_per_second": "{{name}} Luokittelutapahtumia Sekunnissa",
+      "object_description_events_per_second": "Objektin Kuvaus",
+      "classification": "{{name}} Luokittelu"
+    }
+  }
+}

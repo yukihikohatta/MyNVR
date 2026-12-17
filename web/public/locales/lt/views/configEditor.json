@@ -1,0 +1,18 @@
+{
+  "documentTitle": "Konfiguracijos redaktorius - MyNVR",
+  "configEditor": "Konfiguracijos Redaktorius",
+  "copyConfig": "Kopijuoti Konfiguraciją",
+  "saveAndRestart": "Išsaugoti ir Perkrauti",
+  "saveOnly": "Tik Išsaugoti",
+  "confirm": "Išeiti neišsaugant?",
+  "toast": {
+    "success": {
+      "copyToClipboard": "Konfiguracija nukopijuota į atmintį."
+    },
+    "error": {
+      "savingError": "Klaida išsaugant konfiguraciją"
+    }
+  },
+  "safeConfigEditor": "Konfiguracijos Redaktorius (Saugus Rėžimas)",
+  "safeModeDescription": "MyNVR yra saugiame rėžime dėl konfiguracijos tinkamumo klaidos."
+}

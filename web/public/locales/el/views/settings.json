@@ -1,0 +1,58 @@
+{
+  "documentTitle": {
+    "default": "Ρυθμίσεις - MyNVR",
+    "authentication": "Ρυθμίσεις ελέγχου ταυτοποίησης - MyNVR",
+    "camera": "Ρυθμίσεις Κάμερας - MyNVR",
+    "enrichments": "Ρυθμίσεις εμπλουτισμού - MyNVR",
+    "masksAndZones": "Ρυθμίσεις Μασκών και Ζωνών - MyNVR",
+    "motionTuner": "Ρύθμιση Κίνησης - MyNVR",
+    "object": "Επίλυση σφαλμάτων - MyNVR",
+    "general": "Ρυθμίσεις UI - MyNVR",
+    "frigatePlus": "Ρυθμίσεις Frigate+ - MyNVR",
+    "notifications": "Ρυθμίσεις Ειδοποιήσεων",
+    "cameraManagement": "Διαχείριση καμερών - MyNVR",
+    "cameraReview": "Ρυθμίσεις αξιολόγησης κάμερας - MyNVR"
+  },
+  "masksAndZones": {
+    "zones": {
+      "point_one": "{{count}} σημέιο",
+      "point_other": "{{count}} σημεία"
+    },
+    "motionMasks": {
+      "point_one": "{{count}} σημείο",
+      "point_other": "{{count}} σημεία"
+    },
+    "objectMasks": {
+      "point_one": "{{count}} σημέιο",
+      "point_other": "{{count}} σημεία"
+    }
+  },
+  "menu": {
+    "ui": "Επιφάνεια Εργασίας",
+    "enrichments": "Εμπλουτισμοί",
+    "cameras": "Ρυθμίσεις Κάμερας",
+    "masksAndZones": "Μάσκες / Ζώνες",
+    "motionTuner": "Ρυθμιστής Κίνησης",
+    "debug": "Επίλυση Σφαλμάτων"
+  },
+  "dialog": {
+    "unsavedChanges": {
+      "title": "Έχετε μη αποθηκευμένες αλλαγές.",
+      "desc": "Θέλετε να αποθηκεύσετε τις αλλαγές σας πριν την συνέχεια;"
+    }
+  },
+  "cameraSetting": {
+    "camera": "Κάμερα",
+    "noCamera": "Δεν υπάρχει Κάμερα"
+  },
+  "triggers": {
+    "dialog": {
+      "form": {
+        "friendly_name": {
+          "placeholder": "Ονομάτισε ή περιέγραψε αυτό το εύνασμα",
+          "description": "Ένα προαιρετικό φιλικό όνομα, ή ένα περιγραφικό κείμενο για αυτό το εύνασμα."
+        }
+      }
+    }
+  }
+}

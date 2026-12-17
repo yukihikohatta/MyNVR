@@ -1,0 +1,11 @@
+{
+  "documentTitle": {
+    "default": "Preferencias - MyNVR",
+    "authentication": "Configuracións de Autenticación - MyNVR",
+    "camera": "Configuracións da Cámara - MyNVR",
+    "general": "Configuracións UI - MyNVR",
+    "notifications": "Configuración de Notificacións - MyNVR",
+    "enrichments": "Configuración complementarias - MyNVR",
+    "masksAndZones": "Editor de máscaras e zonas - MyNVR"
+  }
+}

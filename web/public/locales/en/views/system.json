@@ -1,0 +1,270 @@
+{
+  "documentTitle": {
+    "cameras": "Cameras Stats - MyNVR",
+    "storage": "Storage Stats - MyNVR",
+    "general": "General Stats - MyNVR",
+    "enrichments": "Enrichments Stats - MyNVR",
+    "logs": {
+      "frigate": "MyNVR Logs - MyNVR",
+      "go2rtc": "Go2RTC Logs - MyNVR",
+      "nginx": "Nginx Logs - MyNVR",
+      "websocket": "Messages Logs - MyNVR"
+    }
+  },
+  "title": "System",
+  "metrics": "System metrics",
+  "logs": {
+    "websocket": {
+      "label": "Messages",
+      "pause": "Pause",
+      "resume": "Resume",
+      "clear": "Clear",
+      "filter": {
+        "all": "All topics",
+        "topics": "Topics",
+        "events": "Events",
+        "reviews": "Reviews",
+        "classification": "Classification",
+        "face_recognition": "Face Recognition",
+        "lpr": "LPR",
+        "camera_activity": "Camera activity",
+        "system": "System",
+        "camera": "Camera",
+        "all_cameras": "All cameras",
+        "cameras_count_one": "{{count}} Camera",
+        "cameras_count_other": "{{count}} Cameras"
+      },
+      "empty": "No messages captured yet",
+      "count_one": "{{count}} message",
+      "count_other": "{{count}} messages",
+      "expanded": {
+        "payload": "Payload"
+      }
+    },
+    "download": {
+      "label": "Download Logs"
+    },
+    "copy": {
+      "label": "Copy to Clipboard",
+      "success": "Copied logs to clipboard",
+      "error": "Could not copy logs to clipboard"
+    },
+    "type": {
+      "label": "Type",
+      "timestamp": "Timestamp",
+      "tag": "Tag",
+      "message": "Message"
+    },
+    "tips": "Logs are streaming from the server",
+    "toast": {
+      "error": {
+        "fetchingLogsFailed": "Error fetching logs: {{errorMessage}}",
+        "whileStreamingLogs": "Error while streaming logs: {{errorMessage}}"
+      }
+    }
+  },
+  "general": {
+    "title": "General",
+    "detector": {
+      "title": "Detectors",
+      "inferenceSpeed": "Detector Inference Speed",
+      "temperature": "Detector Temperature",
+      "cpuUsage": "Detector CPU Usage",
+      "cpuUsageInformation": "CPU used in preparing input and output data to/from detection models. This value does not measure inference usage, even if using a GPU or accelerator.",
+      "memoryUsage": "Detector Memory Usage"
+    },
+    "hardwareInfo": {
+      "title": "Hardware Info",
+      "gpuUsage": "GPU Usage",
+      "gpuMemory": "GPU Memory",
+      "gpuEncoder": "GPU Encoder",
+      "gpuCompute": "GPU Compute / Encode",
+      "gpuDecoder": "GPU Decoder",
+      "gpuTemperature": "GPU Temperature",
+      "gpuInfo": {
+        "vainfoOutput": {
+          "title": "Vainfo Output",
+          "returnCode": "Return Code: {{code}}",
+          "processOutput": "Process Output:",
+          "processError": "Process Error:"
+        },
+        "nvidiaSMIOutput": {
+          "title": "Nvidia SMI Output",
+          "name": "Name: {{name}}",
+          "driver": "Driver: {{driver}}",
+          "cudaComputerCapability": "CUDA Compute Capability: {{cuda_compute}}",
+          "vbios": "VBios Info: {{vbios}}"
+        },
+        "closeInfo": {
+          "label": "Close GPU info"
+        },
+        "copyInfo": {
+          "label": "Copy GPU info"
+        },
+        "toast": {
+          "success": "Copied GPU info to clipboard"
+        }
+      },
+      "npuUsage": "NPU Usage",
+      "npuMemory": "NPU Memory",
+      "npuTemperature": "NPU Temperature"
+    },
+    "otherProcesses": {
+      "title": "Other Processes",
+      "processCpuUsage": "Process CPU Usage",
+      "processMemoryUsage": "Process Memory Usage",
+      "series": {
+        "go2rtc": "go2rtc",
+        "recording": "recording",
+        "review_segment": "review segment",
+        "embeddings": "embeddings",
+        "audio_detector": "audio detector"
+      }
+    }
+  },
+  "storage": {
+    "title": "Storage",
+    "overview": "Overview",
+    "recordings": {
+      "title": "Recordings",
+      "tips": "This value represents the total storage used by the recordings in MyNVR's database. MyNVR does not track storage usage for all files on your disk.",
+      "earliestRecording": "Earliest recording available:"
+    },
+    "shm": {
+      "title": "SHM (shared memory) allocation",
+      "warning": "The current SHM size of {{total}}MB is too small. Increase it to at least {{min_shm}}MB.",
+      "frameLifetime": {
+        "title": "Frame lifetime",
+        "description": "Each camera has {{frames}} frame slots in shared memory. At the fastest camera's frame rate, each frame is available for approximately {{lifetime}}s before being overwritten."
+      }
+    },
+    "cameraStorage": {
+      "title": "Camera Storage",
+      "camera": "Camera",
+      "unusedStorageInformation": "Unused Storage Information",
+      "storageUsed": "Storage",
+      "percentageOfTotalUsed": "Percentage of Total",
+      "bandwidth": "Bandwidth",
+      "unused": {
+        "title": "Unused",
+        "tips": "This value may not accurately represent the free space available to MyNVR if you have other files stored on your drive beyond MyNVR's recordings. MyNVR does not track storage usage outside of its recordings."
+      }
+    }
+  },
+  "cameras": {
+    "title": "Cameras",
+    "overview": "Overview",
+    "info": {
+      "aspectRatio": "aspect ratio",
+      "cameraProbeInfo": "{{camera}} Camera Probe Info",
+      "streamDataFromFFPROBE": "Stream data is obtained with <code>ffprobe</code>.",
+      "fetching": "Fetching Camera Data",
+      "stream": "Stream {{idx}}",
+      "video": "Video:",
+      "codec": "Codec:",
+      "resolution": "Resolution:",
+      "fps": "FPS:",
+      "unknown": "Unknown",
+      "audio": "Audio:",
+      "error": "Error: {{error}}",
+      "tips": {
+        "title": "Camera Probe Info"
+      },
+      "keyframes": {
+        "title": "Keyframe analysis",
+        "analyzing": "Analyzing keyframes... {{seconds}} seconds remaining",
+        "stillAnalyzing": "Still analyzing keyframes...",
+        "recordStream": "Record stream:",
+        "keyframeCount": "Keyframes observed:",
+        "observedDuration": "Observed duration:",
+        "gap": "Keyframe gap (min / avg / max):",
+        "segmentLength": "Recording segment length:",
+        "ok": "Keyframes every ~{{seconds}}s, good for recording and playback.",
+        "warning": "Sparse or variable keyframes (longest gap ~{{seconds}}s), likely a smart codec (H.264+/H.265+), this is not recommended.",
+        "error": "Keyframe gap (~{{seconds}}s) exceeds the recording segment length ({{segmentTime}}s). Some segments may have no keyframe, which breaks playback. Disable the smart/+ codec on the camera or shorten its keyframe interval.",
+        "unknown": "Couldn't determine keyframe spacing.",
+        "recordDisabled": "Recording is disabled for this camera."
+      }
+    },
+    "framesAndDetections": "Frames / Detections",
+    "noCameras": {
+      "title": "No Cameras Found"
+    },
+    "label": {
+      "camera": "camera",
+      "detect": "detect",
+      "skipped": "skipped",
+      "ffmpeg": "FFmpeg",
+      "capture": "capture",
+      "overallFramesPerSecond": "overall frames per second",
+      "overallDetectionsPerSecond": "overall detections per second",
+      "overallSkippedDetectionsPerSecond": "overall skipped detections per second",
+      "cameraFfmpeg": "{{camName}} FFmpeg",
+      "cameraCapture": "{{camName}} capture",
+      "cameraDetect": "{{camName}} detect",
+      "cameraGpu": "{{camName}} GPU",
+      "cameraFramesPerSecond": "{{camName}} frames per second",
+      "cameraDetectionsPerSecond": "{{camName}} detections per second",
+      "cameraSkippedDetectionsPerSecond": "{{camName}} skipped detections per second"
+    },
+    "connectionQuality": {
+      "title": "Connection Quality",
+      "excellent": "Excellent",
+      "fair": "Fair",
+      "poor": "Poor",
+      "unusable": "Unusable",
+      "fps": "FPS",
+      "expectedFps": "Expected FPS",
+      "reconnectsLastHour": "Reconnects (last hour)",
+      "stallsLastHour": "Stalls (last hour)"
+    },
+    "toast": {
+      "success": {
+        "copyToClipboard": "Copied probe data to clipboard."
+      },
+      "error": {
+        "unableToProbeCamera": "Unable to probe camera: {{errorMessage}}"
+      }
+    }
+  },
+  "lastRefreshed": "Last refreshed: ",
+  "stats": {
+    "ffmpegHighCpuUsage": "{{camera}} has high FFmpeg CPU usage ({{ffmpegAvg}}%)",
+    "detectHighCpuUsage": "{{camera}} has high detect CPU usage ({{detectAvg}}%)",
+    "healthy": "System is healthy",
+    "reindexingEmbeddings": "Reindexing embeddings ({{processed}}% complete)",
+    "reindexEmbeddingsFailed": "Reindexing embeddings failed, check the logs",
+    "cameraIsOffline": "{{camera}} is offline",
+    "detectIsSlow": "{{detect}} is slow ({{speed}} ms)",
+    "detectIsVerySlow": "{{detect}} is very slow ({{speed}} ms)",
+    "shmTooLow": "/dev/shm allocation ({{total}} MB) should be increased to at least {{min}} MB.",
+    "debugReplayActive": "Debug replay session is active"
+  },
+  "enrichments": {
+    "title": "Enrichments",
+    "infPerSecond": "Inferences Per Second",
+    "averageInf": "Average Inference Time",
+    "embeddings": {
+      "image_embedding": "Image Embedding",
+      "text_embedding": "Text Embedding",
+      "face_recognition": "Face Recognition",
+      "plate_recognition": "Plate Recognition",
+      "image_embedding_speed": "Image Embedding Speed",
+      "face_embedding_speed": "Face Embedding Speed",
+      "face_recognition_speed": "Face Recognition Speed",
+      "plate_recognition_speed": "Plate Recognition Speed",
+      "text_embedding_speed": "Text Embedding Speed",
+      "yolov9_plate_detection_speed": "YOLOv9 Plate Detection Speed",
+      "yolov9_plate_detection": "YOLOv9 Plate Detection",
+      "review_description": "Review Description",
+      "review_description_speed": "Review Description Speed",
+      "review_description_events_per_second": "Review Description",
+      "object_description": "Object Description",
+      "object_description_speed": "Object Description Speed",
+      "object_description_events_per_second": "Object Description",
+      "classification": "{{name}} Classification",
+      "classification_speed": "{{name}} Classification Speed",
+      "classification_events_per_second": "{{name}} Classification Events Per Second"
+    }
+  }
+}

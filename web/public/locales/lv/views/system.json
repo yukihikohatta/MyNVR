@@ -1,0 +1,30 @@
+{
+  "documentTitle": {
+    "cameras": "Kameru statistika - MyNVR",
+    "storage": "Uzglabāšanas statistika - MyNVR",
+    "general": "Vispārīgā statistika - MyNVR",
+    "enrichments": "Bagātināšanas statistika - MyNVR",
+    "logs": {
+      "frigate": "MyNVR konfigurācija - MyNVR",
+      "go2rtc": "Logi Go2RTC - MyNVR",
+      "nginx": "Logi Nginx - MyNVR"
+    }
+  },
+  "stats": {
+    "cameraIsOffline": "{{camera}} ir izslēgta",
+    "detectIsSlow": "{{detect}} ir lēns ({{speed}} ms)",
+    "detectIsVerySlow": "{{detect}} ir ļoti lēns ({{speed}} ms)"
+  },
+  "enrichments": {
+    "infPerSecond": "Inferences sekundē",
+    "averageInf": "Vidējais inferences ilgums",
+    "embeddings": {
+      "face_recognition": "Seju atpazīšana",
+      "plate_recognition": "Numurzīmju atpazīšana",
+      "plate_recognition_speed": "Numurzīmju atpazīšanas ātrums",
+      "object_description": "Objekta apraksts",
+      "object_description_events_per_second": "Objekta apraksts"
+    }
+  },
+  "title": "Sistēma"
+}

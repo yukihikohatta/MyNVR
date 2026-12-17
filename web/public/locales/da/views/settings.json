@@ -1,0 +1,46 @@
+{
+  "documentTitle": {
+    "default": "Indstillinger - MyNVR",
+    "authentication": "Bruger Indstillinger - MyNVR",
+    "camera": "Kamera indstillinger - MyNVR",
+    "object": "Debug - MyNVR",
+    "cameraManagement": "Administrér kameraer - MyNVR",
+    "cameraReview": "Indstillinger for kameragennemgang - MyNVR",
+    "enrichments": "Indstillinger for berigelser - MyNVR",
+    "masksAndZones": "Maske- og zoneeditor - MyNVR",
+    "motionTuner": "Bevægelsesjustering - MyNVR",
+    "general": "Brugergrænsefladeindstillinger - MyNVR",
+    "frigatePlus": "Frigate+ Indstillinger - MyNVR",
+    "notifications": "Notifikations indstillinger - MyNVR"
+  },
+  "menu": {
+    "ui": "Brugergrænseflade",
+    "profiles": "Profiler"
+  },
+  "configMessages": {
+    "model": {
+      "optimizedFor320": "MyNVR er optimeret til en 320x320 model, der er det bedste valg for de fleste konfigurationer. En 640x640 model er langsommere og hjælper kun i særlige scenarier"
+    }
+  },
+  "configForm": {
+    "cameraInputs": {
+      "sourceMode": {
+        "manual": "Manuel input sti"
+      }
+    }
+  },
+  "cameraManagement": {
+    "clone": {
+      "footer": {
+        "restartNeeded": "Genstart er nødvendig for visse ændringer.",
+        "liveOnly": "Alle ændringer vil blive aktiveret umiddelbart uden genstart.",
+        "submit": "Klone",
+        "submitting": "Kloner…"
+      },
+      "toast": {
+        "success": "Indstillinger kopieret til {{cameraName}}",
+        "successWithRestart": "Indstillinger kopieret til {{cameraName}}. Genstart MyNVR for at aktivere alle ændringer."
+      }
+    }
+  }
+}

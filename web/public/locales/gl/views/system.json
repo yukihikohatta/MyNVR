@@ -1,0 +1,17 @@
+{
+  "documentTitle": {
+    "cameras": "Estatísticas de cámaras - MyNVR",
+    "storage": "Estatísticas de Almacenamento - MyNVR",
+    "general": "Estatísticas Xerais - MyNVR",
+    "enrichments": "Estatísticas complementarias - MyNVR",
+    "logs": {
+      "frigate": "Rexistros de MyNVR - MyNVR"
+    }
+  },
+  "title": "Sistema",
+  "logs": {
+    "download": {
+      "label": "Descargar logs"
+    }
+  }
+}

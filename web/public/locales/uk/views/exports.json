@@ -1,0 +1,23 @@
+{
+  "documentTitle": "Експорта - MyNVR",
+  "search": "Пошук",
+  "noExports": "Не знайдено експортованих файлів",
+  "deleteExport": "Видалити експортування",
+  "deleteExport.desc": "Ви справді бажаєте вилучити {{exportName}}?",
+  "editExport": {
+    "title": "Перейменувати експорт",
+    "desc": "Введіть нову назву для цього експорту.",
+    "saveExport": "Зберегти експорт"
+  },
+  "toast": {
+    "error": {
+      "renameExportFailed": "Не вдалося перейменувати експорт: {{errorMessage}}"
+    }
+  },
+  "tooltip": {
+    "shareExport": "Поділитися експортом",
+    "downloadVideo": "Завантажити відео",
+    "editName": "Редагувати ім'я",
+    "deleteExport": "Видалити експорт"
+  }
+}
