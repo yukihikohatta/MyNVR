@@ -1,4 +1,4 @@
-//! Reads MP4 recordings and writes fragmented MP4 for HLS.
+﻿//! Reads MP4 recordings and writes fragmented MP4 for HLS.
 //!
 //! In the container nginx-vod-module serves recordings as HLS with fMP4
 //! segments. This module provides the parts of it MyNVR uses: reading the
@@ -948,6 +948,8 @@ pub fn select_fragment(
     let start = round(window_start * ts as f64);
     let count = source.sample_count();
     let video = source.kind == Kind::Video;
+    let out_ts = target.timescale;
+    let base = round(base_seconds * out_ts as f64);
     let (first, last, origin, end);
 
     if video {
@@ -980,13 +982,20 @@ pub fn select_fragment(
     } else {
         origin = start;
         end = origin + round(duration * ts as f64);
-        let mut indexes = (0..count).filter(|&i| origin <= source.pts(i) && source.pts(i) < end);
+        // the frames that play during the window, including the one that
+        // starts before it, so the audio of one segment reaches the next
+        let mut indexes = (0..count).filter(|&i| {
+            let pts = source.pts(i);
+            // a frame from before the window must not start before the
+            // timeline, as for the first segment
+            pts < end
+                && pts + source.durations[i] > origin
+                && base + rescale(pts - origin, ts, out_ts) >= 0
+        });
         first = indexes.next()?;
         last = indexes.next_back().unwrap_or(first);
     }
 
-    let out_ts = target.timescale;
-    let base = round(base_seconds * out_ts as f64);
     let samples = first..=last;
     let (dts, cts, flags): (Vec<i64>, Vec<i64>, Vec<u32>) = if video {
         // the first sample is a sync sample presented at the base time
@@ -1032,14 +1041,30 @@ pub fn select_fragment(
 
     let mut durations: Vec<i64> = dts.windows(2).map(|w| w[1] - w[0]).collect();
     durations.push(rescale(source.durations[last], ts, out_ts).max(1));
+    let mut dts = dts;
 
-    if video {
+    if !video && dts[0] > base && dts[0] - base <= durations[0] {
+        // the recording's audio starts a little after its video: start the
+        // first frame at the window start and keep the others where they
+        // are, so there is no gap before it
+        durations[0] += dts[0] - base;
+        dts[0] = base;
+    }
+
+    {
         // extend the last frame to the end of the window, so there is no gap
-        // in the buffered video before the next segment
+        // in what is buffered before the next segment; browsers play only
+        // the time that both audio and video cover
         let end_time = base + rescale(end - origin, ts, out_ts);
         let last_index = durations.len() - 1;
 
-        if dts[last_index] + durations[last_index] < end_time {
+        let missing = end_time - (dts[last_index] + durations[last_index]);
+
+        // audio only by up to half a second or a frame: more is missing
+        // audio, which the caller replaces with silence
+        let audio_limit = (out_ts as i64 / 2).max(durations[last_index]);
+
+        if missing > 0 && (video || missing <= audio_limit) {
             durations[last_index] = end_time - dts[last_index];
         }
     }
@@ -1251,6 +1276,21 @@ pub(crate) mod tests {
                 frame_length: 1024,
             }),
         }
+    }
+
+    #[test]
+    fn audio_covers_the_whole_window() {
+        // frames of 128 ms, a window from 0.2 s to 1.2 s placed at 5 s
+        let track = audio_track(40);
+        let (fragment, _) = select_fragment(&track, &track, 0.2, 1.0, 5.0).unwrap();
+        let end = fragment.base_time + fragment.durations.iter().sum::<i64>();
+        // the frame at 0.128 s plays at the window start, 0.072 s early
+        assert_eq!(fragment.base_time, 5 * 8000 - 576);
+        assert!(end >= 6 * 8000, "{end}");
+        // the first segment has no frame before the timeline, so the next
+        // frame is stretched to start at 0
+        let (first, _) = select_fragment(&track, &track, 0.05, 1.0, 0.0).unwrap();
+        assert_eq!(first.base_time, 0);
     }
 
     #[test]
