@@ -31,5 +31,24 @@ the separate Frigate+ service.
 Build the standalone folder with `windows\build_standalone.ps1`, then double-click
 `MyNVR.exe`. Its config and recordings are in `C:\ProgramData\MyNVR`.
 
+On Linux computers and NAS devices with a 64-bit Intel or AMD processor, MyNVR
+runs with Docker, from the package `ghcr.io/yukihikohatta/mynvr`:
+
+```bash
+docker run -d \
+  --name mynvr \
+  --restart=unless-stopped \
+  --stop-timeout=30 \
+  --shm-size=512m \
+  -v /path/to/your/config:/config \
+  -v /path/to/your/recordings:/media/frigate \
+  -v /etc/localtime:/etc/localtime:ro \
+  -p 8971:8971 \
+  ghcr.io/yukihikohatta/mynvr:latest
+```
+
+Then open `https://<address of the computer>:8971` and sign in as `admin`. The
+password is shown by `docker logs mynvr`.
+
 For the configuration options, the
 [Frigate documentation](https://docs.frigate.video) applies to MyNVR too.
