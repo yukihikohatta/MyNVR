@@ -33,4 +33,4 @@ jobs:
       - run: docker pull -q "$ORIGINAL"
       - run: >
           docker run --rm --workdir /opt/frigate --entrypoint bash "$ORIGINAL" -c
-          "/usr/local/go2rtc/bin/go2rtc -config '{}' & python3 -u -m unittest"
+          "/usr/local/go2rtc/bin/go2rtc -config /tmp/go2rtc.yaml & python3 -u -m unittest"

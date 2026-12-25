@@ -89,7 +89,7 @@ jobs:
         run: >
           docker run --rm --workdir /opt/frigate --entrypoint bash
           "$IMAGE:$RELEASE" -c
-          "/usr/local/go2rtc/bin/go2rtc -config '{}' & python3 -u -m unittest"
+          "/usr/local/go2rtc/bin/go2rtc -config /tmp/go2rtc.yaml & python3 -u -m unittest"
 
       - name: Test with a simulated camera
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
