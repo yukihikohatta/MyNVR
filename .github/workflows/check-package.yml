@@ -49,7 +49,12 @@ jobs:
             if [[ "$1" != "$2" ]]; then echo "FAILED: $3: $2"; exit 1; fi
             echo "ok: $3"
           }
-          password=$(docker logs mynvr 2>&1 | sed -nE 's/.*Password: ([0-9a-f]{32}).*/\1/p' | tail -1)
+          # it is created after the database, a little later than the login page
+          for _ in $(seq 60); do
+            password=$(docker logs mynvr 2>&1 | sed -nE 's/.*Password: ([0-9a-f]{32}).*/\1/p' | tail -1)
+            [[ -n "$password" ]] && [[ "$(docker inspect -f '{{.State.Health.Status}}' mynvr)" == healthy ]] && break
+            sleep 2
+          done
           check 32 "${#password}" "the log shows a password"
           sign_in() {
             jq -n --arg password "$1" '{user: "admin", password: $password}' |
@@ -61,4 +66,4 @@ jobs:
           check 200 "$(curl -ks -b "$RUNNER_TEMP/cookies" -o /dev/null -w '%{http_code}' https://127.0.0.1:8971/api/config)" "the settings load after signing in"
       - name: What the log says
         if: always()
-        run: docker logs mynvr 2>&1 | grep -vi password | grep -E "INFO|WARN|ERROR" | head -40
+        run: docker logs mynvr 2>&1 | grep -vi password | grep -E "INFO|WARN|ERROR" | grep -v peewee_migrate | tail -40
