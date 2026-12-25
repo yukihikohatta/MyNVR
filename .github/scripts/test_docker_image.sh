@@ -203,6 +203,7 @@ expect 401 "$(status "$outside/api/config")" "login needed from other computers"
 expect 200 "$(status "$outside/login")" "login page"
 
 docker stop -t 60 test-nvr >/dev/null
-expect 0 "$(docker inspect -f '{{.State.ExitCode}}' test-nvr)" "clean stop"
+# 143: ended when asked to, 137: killed because it took too long
+expect 143 "$(docker inspect -f '{{.State.ExitCode}}' test-nvr)" "clean stop"
 
 echo "The image works"

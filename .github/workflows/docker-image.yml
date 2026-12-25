@@ -58,18 +58,22 @@ jobs:
         id: build
         run: |
           make version
-          docker build \
-            --file docker/main/Dockerfile \
-            --target frigate \
-            --provenance=false \
-            --label org.opencontainers.image.title=MyNVR \
-            --label "org.opencontainers.image.description=MyNVR, a personal network video recorder for IP cameras, based on Frigate. For Linux computers with a 64-bit Intel or AMD processor." \
-            --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
-            --label "org.opencontainers.image.version=$RELEASE" \
-            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
-            --tag "$IMAGE:$RELEASE" \
-            --tag "$IMAGE:latest" \
-            .
+          build() {
+            docker build \
+              --file docker/main/Dockerfile \
+              --target frigate \
+              --provenance=false \
+              --label org.opencontainers.image.title=MyNVR \
+              --label "org.opencontainers.image.description=MyNVR, a personal network video recorder for IP cameras, based on Frigate. For Linux computers with a 64-bit Intel or AMD processor." \
+              --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+              --label "org.opencontainers.image.version=$RELEASE" \
+              --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+              --tag "$IMAGE:$RELEASE" \
+              --tag "$IMAGE:latest" \
+              .
+          }
+          # a download fails now and then, a new try keeps the finished steps
+          build || { sleep 60; build; } || { sleep 120; build; }
           docker image ls "$IMAGE"
           df -h /
 
@@ -80,10 +84,12 @@ jobs:
           git fetch -q --depth 1 origin docker-image
           git checkout -q FETCH_HEAD -- .github/scripts
 
+      # some of the tests need go2rtc
       - name: Run the unit tests
         run: >
-          docker run --rm --workdir /opt/frigate --entrypoint python3
-          "$IMAGE:$RELEASE" -u -m unittest
+          docker run --rm --workdir /opt/frigate --entrypoint bash
+          "$IMAGE:$RELEASE" -c
+          "/usr/local/go2rtc/bin/go2rtc -config '{}' & python3 -u -m unittest"
 
       - name: Test with a simulated camera
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
