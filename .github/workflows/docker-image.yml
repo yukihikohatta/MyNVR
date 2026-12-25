@@ -5,14 +5,6 @@ name: Docker image
 # Run workflow and choose the tag of the release.
 on:
   workflow_dispatch:
-  # temporary, for the first image
-  push:
-    branches: [docker-image]
-    paths:
-      - .github/workflows/docker-image.yml
-      - docker/**
-      - frigate/**
-      - web/**
 
 permissions:
   contents: read
@@ -35,8 +27,6 @@ jobs:
         run: |
           if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
             release=${GITHUB_REF_NAME#v}
-          elif [[ "$GITHUB_EVENT_NAME" == push ]]; then
-            release=1.1.1
           else
             echo "::error::Choose the tag of a release under Use workflow from"
             exit 1
@@ -77,13 +67,6 @@ jobs:
           docker image ls "$IMAGE"
           df -h /
 
-      # temporary: the script may have changed while the image was built
-      - name: Get the newest test script
-        if: github.event_name == 'push'
-        run: |
-          git fetch -q --depth 1 origin docker-image
-          git checkout -q FETCH_HEAD -- .github/scripts
-
       # some of the tests need go2rtc
       - name: Run the unit tests
         run: >
@@ -102,16 +85,3 @@ jobs:
           echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           docker push "$IMAGE:$RELEASE"
           docker push "$IMAGE:latest"
-
-      # temporary: saves building it again after a failed test
-      - name: Pack the image after a failure
-        if: ${{ failure() && steps.build.outcome == 'success' }}
-        run: docker save "$IMAGE:$RELEASE" | zstd -T0 -q -o "$RUNNER_TEMP/image.tar.zst"
-      - name: Keep the image after a failure
-        if: ${{ failure() && steps.build.outcome == 'success' }}
-        uses: actions/upload-artifact@v7
-        with:
-          name: image
-          path: ${{ runner.temp }}/image.tar.zst
-          compression-level: 0
-          retention-days: 1
