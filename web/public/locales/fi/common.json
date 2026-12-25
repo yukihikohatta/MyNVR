@@ -65,7 +65,7 @@
   "role": {
     "admin": "Järjestelmänvalvoja",
     "viewer": "Katselija",
-    "desc": "Järjestelmänvalvojalla on täysi käyttöoikeus kaikkiin Frigaten käyttöliittymän toimintoihin. Katselijoiden oikeudet on rajoitettu kameroiden katseluun, kohteiden arviointiin ja historian tarkasteluun.",
+    "desc": "Järjestelmänvalvojalla on täysi käyttöoikeus kaikkiin MyNVR:n käyttöliittymän toimintoihin. Katselijoiden oikeudet on rajoitettu kameroiden katseluun, kohteiden arviointiin ja historian tarkasteluun.",
     "title": "Rooli"
   },
   "notFound": {
@@ -125,7 +125,7 @@
     "help": "Apua",
     "documentation": {
       "title": "Dokumentaatio",
-      "label": "Frigaten dokumentaatio"
+      "label": "MyNVR:n dokumentaatio"
     },
     "restart": "Käynnistä uudelleen",
     "languages": "Kielet",

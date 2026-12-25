@@ -227,7 +227,7 @@
   },
   "camera": {
     "streams": {
-      "desc": "Midlertidig deaktiver et kamera til MyNVR startes på nytt. Deaktivering av et kamera stopper Frigates behandling av dette kameraets strømmer fullstendig. Deteksjon, opptak og feilsøking vil være utilgjengelig.<br /> <em>Merk: Dette deaktiverer ikke go2rtc-restrømming.</em>",
+      "desc": "Midlertidig deaktiver et kamera til MyNVR startes på nytt. Deaktivering av et kamera stopper MyNVRs behandling av dette kameraets strømmer fullstendig. Deteksjon, opptak og feilsøking vil være utilgjengelig.<br /> <em>Merk: Dette deaktiverer ikke go2rtc-restrømming.</em>",
       "title": "Strømmer"
     },
     "reviewClassification": {
@@ -1366,7 +1366,7 @@
     "backToSettings": "Tilbake til kamerainnstillinger",
     "streams": {
       "title": "Kamerastatus og detaljer",
-      "desc": "Midlertidig deaktiver et kamera til MyNVR startes på nytt. Deaktivering av et kamera stopper Frigates behandling av dette kameraets strømmer fullstendig. Deteksjon, opptak og feilsøking vil være utilgjengelig.<br /> <em>Merk: Dette deaktiverer ikke go2rtc-restrømming.</em>",
+      "desc": "Midlertidig deaktiver et kamera til MyNVR startes på nytt. Deaktivering av et kamera stopper MyNVRs behandling av dette kameraets strømmer fullstendig. Deteksjon, opptak og feilsøking vil være utilgjengelig.<br /> <em>Merk: Dette deaktiverer ikke go2rtc-restrømming.</em>",
       "disableDesc": "Aktiver et kamera som for øyeblikket ikke er synlig i grensesnittet og deaktivert i konfigurasjonen. En omstart av MyNVR kreves etter aktivering.",
       "enableSuccess": "Aktiverte {{cameraName}}. Start MyNVR på nytt for å ta i bruk.",
       "enableLabel": "Aktiverte kameraer",

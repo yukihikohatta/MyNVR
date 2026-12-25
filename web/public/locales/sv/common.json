@@ -256,7 +256,7 @@
   "role": {
     "admin": "Administratör",
     "viewer": "Tittare",
-    "desc": "Administratörer har fullständig åtkomst till alla funktioner i Frigates gränssnitt. Tittare kan endast visa kameror, granska objekt och se historiskt videomaterial.",
+    "desc": "Administratörer har fullständig åtkomst till alla funktioner i MyNVRs gränssnitt. Tittare kan endast visa kameror, granska objekt och se historiskt videomaterial.",
     "title": "Roll"
   },
   "notFound": {

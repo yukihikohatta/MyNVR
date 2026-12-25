@@ -76,7 +76,7 @@
         "description": "Innstillinger for SQLite-databasen som brukes av MyNVR til å lagre sporede objekter og metadata for opptak.",
         "path": {
             "label": "Sti til database",
-            "description": "Sti i filsystemet der Frigates SQLite-databasefil vil bli lagret."
+            "description": "Sti i filsystemet der MyNVRs SQLite-databasefil vil bli lagret."
         }
     },
     "go2rtc": {
@@ -164,7 +164,7 @@
         "description": "Nettverksrelaterte innstillinger, som aktivering av IPv6 for MyNVR-endepunkter.",
         "ipv6": {
             "label": "IPv6-konfigurasjon",
-            "description": "IPv6-spesifikke innstillinger for Frigates nettverkstjenester.",
+            "description": "IPv6-spesifikke innstillinger for MyNVRs nettverkstjenester.",
             "enabled": {
                 "label": "Aktiver IPv6",
                 "description": "Aktiver IPv6-støtte for MyNVR-tjenester (API og brukergrensesnitt) der det er aktuelt."
@@ -188,7 +188,7 @@
         "description": "Innstillinger for å integrere MyNVR bak en reverse proxy som sender videre hoder for autentiserte brukere.",
         "header_map": {
             "label": "Tilordning av hoder (Header mapping)",
-            "description": "Tilordne innkommende proxy-hoder til Frigates bruker- og rollefelt for proxy-basert autentisering.",
+            "description": "Tilordne innkommende proxy-hoder til MyNVRs bruker- og rollefelt for proxy-basert autentisering.",
             "user": {
                 "label": "Bruker-hode (User header)",
                 "description": "Hode (header) som inneholder det autentiserte brukernavnet fra oppstrøms proxy."
@@ -253,10 +253,10 @@
     },
     "tls": {
         "label": "TLS",
-        "description": "TLS-innstillinger for Frigates web-endepunkter (port 8971).",
+        "description": "TLS-innstillinger for MyNVRs web-endepunkter (port 8971).",
         "enabled": {
             "label": "Aktiver TLS",
-            "description": "Aktiver TLS for Frigates web-grensesnitt og API på den konfigurerte TLS-porten."
+            "description": "Aktiver TLS for MyNVRs web-grensesnitt og API på den konfigurerte TLS-porten."
         }
     },
     "ui": {

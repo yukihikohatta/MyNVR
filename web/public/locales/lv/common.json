@@ -241,7 +241,7 @@
     "help": "Palīdzība",
     "documentation": {
       "title": "Dokumentācija",
-      "label": "Frigates dokumentācija"
+      "label": "MyNVR dokumentācija"
     },
     "restart": "Restartēt MyNVR",
     "live": {

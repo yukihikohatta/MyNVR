@@ -73,7 +73,7 @@
         "documentation": "Lue dokumentaatio",
         "context": "Saatat haluta uudelleenindeksoida seurattavien kohteiden upotukset, kun mallit on ladattu."
       },
-      "error": "Tapahtui virhe. Tarkista Frigaten lokit."
+      "error": "Tapahtui virhe. Tarkista MyNVR:n lokit."
     }
   },
   "exploreMore": "Selaa lisää {{label}}-tyyppisiä kohteita",

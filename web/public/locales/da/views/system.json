@@ -76,7 +76,7 @@
     "overview": "Overblik",
     "recordings": {
       "title": "Optagelser",
-      "tips": "Denne værdi repræsenterer den samlede lagerplads, der bruges af optagelserne i Frigates database. MyNVR sporer ikke lagerpladsforbruget for alle filer på din disk.",
+      "tips": "Denne værdi repræsenterer den samlede lagerplads, der bruges af optagelserne i MyNVRs database. MyNVR sporer ikke lagerpladsforbruget for alle filer på din disk.",
       "earliestRecording": "Tidligste optagelse til rådighed:"
     },
     "shm": {
@@ -92,7 +92,7 @@
       "bandwidth": "Båndbredde",
       "unused": {
         "title": "Ubrugt",
-        "tips": "Denne værdi repræsenterer muligvis ikke nøjagtigt den ledige plads, der er tilgængelig for MyNVR, hvis du har andre filer gemt på dit drev ud over Frigates optagelser. MyNVR sporer ikke lagerforbrug ud over sine optagelser."
+        "tips": "Denne værdi repræsenterer muligvis ikke nøjagtigt den ledige plads, der er tilgængelig for MyNVR, hvis du har andre filer gemt på dit drev ud over MyNVRs optagelser. MyNVR sporer ikke lagerforbrug ud over sine optagelser."
       }
     }
   },

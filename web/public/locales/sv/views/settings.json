@@ -178,7 +178,7 @@
     "title": "Kamera inställningar",
     "streams": {
       "title": "Videoströmmar",
-      "desc": "Inaktivera tillfälligt en kamera tills MyNVR startar om. Om du inaktiverar en kamera helt stoppas Frigates bearbetning av kamerans strömmar. Detektering, inspelning och felsökning kommer inte att vara tillgängliga.<br /> <em>Obs! Detta inaktiverar inte go2rtc-återströmmar.</em>"
+      "desc": "Inaktivera tillfälligt en kamera tills MyNVR startar om. Om du inaktiverar en kamera helt stoppas MyNVRs bearbetning av kamerans strömmar. Detektering, inspelning och felsökning kommer inte att vara tillgängliga.<br /> <em>Obs! Detta inaktiverar inte go2rtc-återströmmar.</em>"
     },
     "object_descriptions": {
       "title": "Generativa AI-objektbeskrivningar",
@@ -1186,7 +1186,7 @@
     "backToSettings": "Tillbaka till kamerainställningar",
     "streams": {
       "title": "Aktivera eller inaktivera kameror",
-      "desc": "Inaktivera tillfälligt en kamera tills MyNVR startar om. Om du inaktiverar en kamera helt stoppas Frigates bearbetning av kamerans strömmar. Detektering, inspelning och felsökning kommer inte att vara tillgängliga.<br /> <em>Obs! Detta inaktiverar inte go2rtc-återströmmar.</em>"
+      "desc": "Inaktivera tillfälligt en kamera tills MyNVR startar om. Om du inaktiverar en kamera helt stoppas MyNVRs bearbetning av kamerans strömmar. Detektering, inspelning och felsökning kommer inte att vara tillgängliga.<br /> <em>Obs! Detta inaktiverar inte go2rtc-återströmmar.</em>"
     },
     "cameraConfig": {
       "add": "Lägg till kamera",

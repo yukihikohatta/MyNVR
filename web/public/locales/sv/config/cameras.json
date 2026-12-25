@@ -6,7 +6,7 @@
     },
     "friendly_name": {
         "label": "Visningsnamn",
-        "description": "Kamerans visningsnamn i Frigates gränssnitt"
+        "description": "Kamerans visningsnamn i MyNVRs gränssnitt"
     },
     "enabled": {
         "label": "Aktiverad",

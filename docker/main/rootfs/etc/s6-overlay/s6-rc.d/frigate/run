@@ -21,10 +21,10 @@ function set_libva_version() {
     export LIBAVFORMAT_VERSION_MAJOR
 }
 
-echo "[INFO] Preparing Frigate..."
+echo "[INFO] Preparing MyNVR..."
 set_libva_version
 
-echo "[INFO] Starting Frigate..."
+echo "[INFO] Starting MyNVR..."
 
 cd /opt/frigate || echo "[ERROR] Failed to change working directory to /opt/frigate"
 

@@ -1,6 +1,6 @@
 {
     "title": "Feilsøkingsavspilling",
-    "description": "Spill av kameraopptak for feilsøking. Objektlisten viser et tidsforsinket sammendrag av detekterte objekter, og fanen Meldinger viser en strøm av Frigates interne meldinger fra avspillingen.",
+    "description": "Spill av kameraopptak for feilsøking. Objektlisten viser et tidsforsinket sammendrag av detekterte objekter, og fanen Meldinger viser en strøm av MyNVRs interne meldinger fra avspillingen.",
     "websocket_messages": "Meldinger",
     "dialog": {
         "title": "Start feilsøkingsavspilling",

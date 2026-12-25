@@ -130,7 +130,7 @@ class FrigateWatchdog(threading.Thread):
                     detector.detect_process is not None
                     and not detector.detect_process.is_alive()
                 ):
-                    logger.info("Detection appears to have stopped. Exiting Frigate...")
+                    logger.info("Detection appears to have stopped. Exiting MyNVR...")
                     restart_frigate()
 
             for entry in self._monitored:

@@ -103,7 +103,7 @@
       "bandwidth": "Bandbredd",
       "unused": {
         "title": "Oanvänt",
-        "tips": "Det här värdet kanske inte korrekt motsvarar det lediga utrymme som är tillgängligt för MyNVR om hårddisken även innehåller andra filer än Frigates inspelningar. MyNVR spårar inte lagringsanvändning utanför sina egna inspelningar."
+        "tips": "Det här värdet kanske inte korrekt motsvarar det lediga utrymme som är tillgängligt för MyNVR om hårddisken även innehåller andra filer än MyNVRs inspelningar. MyNVR spårar inte lagringsanvändning utanför sina egna inspelningar."
       },
       "title": "Kameralagring",
       "camera": "Kamera",
@@ -113,7 +113,7 @@
     "overview": "Översikt",
     "recordings": {
       "title": "Inspelningar",
-      "tips": "Detta värde representerar den totala lagringsmängden som används av inspelningarna i Frigates databas. MyNVR spårar inte lagringsanvändningen för alla filer på din disk.",
+      "tips": "Detta värde representerar den totala lagringsmängden som används av inspelningarna i MyNVRs databas. MyNVR spårar inte lagringsanvändningen för alla filer på din disk.",
       "earliestRecording": "Tidigast tillgängliga inspelning:"
     },
     "shm": {

@@ -307,7 +307,7 @@ class BirdsEyeFrameManager:
         self.stop_event = stop_event
         self.last_refresh_time: float = 0
 
-        # initialize the frame as black and with the Frigate logo
+        # initialize the frame as black and with the MyNVR logo
         self.blank_frame = np.zeros(self.yuv_shape, np.uint8)
         self.blank_frame[:] = 128
         self.blank_frame[0 : self.frame_shape[0], 0 : self.frame_shape[1]] = 16
@@ -345,7 +345,7 @@ class BirdsEyeFrameManager:
                 x_offset : x_offset + transparent_layer.shape[1],
             ] = transparent_layer
         else:
-            logger.warning("Unable to read Frigate logo")
+            logger.warning("Unable to read MyNVR logo")
 
         self.frame[:] = self.blank_frame
 

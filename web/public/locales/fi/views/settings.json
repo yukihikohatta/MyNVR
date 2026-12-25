@@ -115,7 +115,7 @@
       },
       "title": "Semanttinen haku",
       "readTheDocumentation": "Lue dokumentaatio",
-      "desc": "Frigaten semanttisen haun kanssa voit hakea seurattuja kohteita esikatseluista joko kuvasta itsestään, käyttäjän määrittelemän teksti-kuvauksen perusteella tai automaattisesti generoidun kuvauksen kanssa."
+      "desc": "MyNVR:n semanttisen haun kanssa voit hakea seurattuja kohteita esikatseluista joko kuvasta itsestään, käyttäjän määrittelemän teksti-kuvauksen perusteella tai automaattisesti generoidun kuvauksen kanssa."
     },
     "faceRecognition": {
       "title": "Kasvojentunnistus",

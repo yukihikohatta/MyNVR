@@ -77,7 +77,7 @@ def main() -> None:
 
     # Parse the cli arguments.
     parser = argparse.ArgumentParser(
-        prog="Frigate",
+        prog="MyNVR",
         description="An NVR with realtime local object detection for IP cameras.",
     )
     parser.add_argument("--validate-config", action="store_true")
@@ -147,9 +147,9 @@ def main() -> None:
         # attempt to start Frigate in recovery mode
         try:
             config = FrigateConfig.load(install=True, safe_load=True)
-            print("Starting Frigate in safe mode.")
+            print("Starting MyNVR in safe mode.")
         except ValidationError:
-            print("Unable to start Frigate in safe mode.")
+            print("Unable to start MyNVR in safe mode.")
             sys.exit(1)
     if args.validate_config:
         print("*************************************************************")

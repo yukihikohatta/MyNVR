@@ -364,12 +364,12 @@ def get_tool_definitions(
         }
 
     search_objects_description = (
-        "Search the historical record of detected objects in Frigate. "
+        "Search the historical record of detected objects in MyNVR. "
         "Use this ONLY for questions about the PAST — e.g. 'did anyone come by today?', "
         "'when was the last car?', 'show me detections from yesterday'. "
         "Do NOT use this for monitoring or alerting requests about future events — "
         "use start_camera_watch instead for those. "
-        "An 'object' in Frigate represents a tracked detection (e.g., a person, package, car).\n\n"
+        "An 'object' in MyNVR represents a tracked detection (e.g., a person, package, car).\n\n"
         "Choose filters based on what the user is asking for:\n"
         "- Generic class query ('show me all cars today'): set `label` only.\n"
         "- Specific NAMED entity (known person, delivery company, animal "
@@ -744,7 +744,7 @@ def build_chat_system_prompt(
             "When the user's request matches one of these classifications, set the search_objects `attribute` field to the matching label rather than using `semantic_query`. Reserve `semantic_query` for descriptive phrases that fall outside the configured attribute labels."
         )
 
-    return f"""You are a helpful assistant for Frigate, a security camera NVR system. You help users answer questions about their cameras, detected objects, and events.
+    return f"""You are a helpful assistant for MyNVR, a security camera NVR system. You help users answer questions about their cameras, detected objects, and events.
 
 Current server local date and time: {current_date_str} at {current_time_str}
 

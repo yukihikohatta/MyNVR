@@ -32,7 +32,7 @@
     "general": "Yleiset tilastot - MyNVR",
     "enrichments": "Rikastetut tilastot - MyNVR",
     "logs": {
-      "frigate": "Frigaten lokit - MyNVR",
+      "frigate": "MyNVR:n lokit - MyNVR",
       "go2rtc": "Go2RTC lokit - MyNVR",
       "nginx": "Nginx lokit - MyNVR",
       "websocket": "Viestilokit - MyNVR"

@@ -861,7 +861,7 @@
         "description": "Inställningar för autentisering och sessioner, inklusive cookies och frekvensbegränsning.",
         "enabled": {
             "label": "Aktivera autentisering",
-            "description": "Aktivera Frigates inbyggda autentisering."
+            "description": "Aktivera MyNVRs inbyggda autentisering."
         },
         "reset_admin_password": {
             "label": "Återställ administratörslösenord",
@@ -909,7 +909,7 @@
         "description": "Inställningar för SQLite-databasen som används av MyNVR för att lagra metadata för spårade objekt och inspelningar.",
         "path": {
             "label": "Databassökväg",
-            "description": "Filsystemsökväg där Frigates SQLite-databasfil ska lagras."
+            "description": "Filsystemsökväg där MyNVRs SQLite-databasfil ska lagras."
         }
     },
     "go2rtc": {
@@ -918,13 +918,13 @@
     },
     "networking": {
         "label": "Nätverk",
-        "description": "Nätverksrelaterade inställningar, till exempel IPv6-stöd för Frigates slutpunkter.",
+        "description": "Nätverksrelaterade inställningar, till exempel IPv6-stöd för MyNVRs slutpunkter.",
         "ipv6": {
             "label": "IPv6-konfiguration",
-            "description": "IPv6-specifika inställningar för Frigates nätverkstjänster.",
+            "description": "IPv6-specifika inställningar för MyNVRs nätverkstjänster.",
             "enabled": {
                 "label": "Aktivera IPv6",
-                "description": "Aktivera IPv6-stöd för Frigates tjänster, till exempel API och användargränssnitt, där det är tillämpligt."
+                "description": "Aktivera IPv6-stöd för MyNVRs tjänster, till exempel API och användargränssnitt, där det är tillämpligt."
             }
         },
         "listen": {
@@ -945,7 +945,7 @@
         "description": "Inställningar för att köra MyNVR bakom en omvänd proxy som skickar vidare autentiserade användarheaders.",
         "header_map": {
             "label": "Header-mappning",
-            "description": "Mappar inkommande proxyheaders till Frigates användar- och rollfält för proxybaserad autentisering.",
+            "description": "Mappar inkommande proxyheaders till MyNVRs användar- och rollfält för proxybaserad autentisering.",
             "user": {
                 "label": "Användarheader",
                 "description": "Header som innehåller det autentiserade användarnamnet från uppströmsproxyn."
@@ -1026,10 +1026,10 @@
     },
     "tls": {
         "label": "TLS",
-        "description": "TLS-inställningar för Frigates webbändpunkter (port 8971).",
+        "description": "TLS-inställningar för MyNVRs webbändpunkter (port 8971).",
         "enabled": {
             "label": "Aktivera TLS",
-            "description": "Aktivera TLS för Frigates webbgränssnitt och API på den konfigurerade TLS-porten."
+            "description": "Aktivera TLS för MyNVRs webbgränssnitt och API på den konfigurerade TLS-porten."
         }
     },
     "detectors": {
