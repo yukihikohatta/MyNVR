@@ -1,0 +1,34 @@
+name: Check the image test
+
+# Temporary: runs the tests on the original image, which is known to work
+on:
+  push:
+    branches: [docker-image]
+    paths:
+      - .github/scripts/**
+      - .github/workflows/check-test-script.yml
+
+permissions:
+  contents: read
+
+env:
+  ORIGINAL: ghcr.io/blakeblackshear/frigate:0.18.4
+
+jobs:
+  simulated-camera:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: shellcheck -S warning .github/scripts/test_docker_image.sh
+      - run: docker pull -q "$ORIGINAL"
+      - run: bash .github/scripts/test_docker_image.sh "$ORIGINAL" Frigate
+
+  unit-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - run: docker pull -q "$ORIGINAL"
+      - run: docker run --rm --workdir /opt/frigate --entrypoint python3 "$ORIGINAL" -u -m unittest
