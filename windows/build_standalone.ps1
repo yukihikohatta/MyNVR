@@ -13,6 +13,10 @@ in a console, from the Rust crate in windows\mynvr. The licenses of the
 libraries in the programs and the web UI go into the licenses folder. An earlier
 build in the output directory is replaced.
 
+The folder is meant to be passed on, so the script keeps the paths of this
+computer, which often have the name of the account in them, out of it. It stops
+when a file in the folder has one anyway.
+
 Run windows\setup.ps1 first: this script uses what it set up and downloads
 nothing.
 
@@ -292,7 +296,25 @@ function Build-Launchers {
     # console and shows an icon next to the clock, MyNVRConsole.exe runs MyNVR
     # in a console. They start the Python in the folder for MyNVR's core.
     $manifest = Join-Path $PSScriptRoot "mynvr\Cargo.toml"
-    Invoke-Checked (Get-Cargo) @("build", "--release", "--locked", "--manifest-path", $manifest)
+
+    # The programs name the source files of the libraries in their error
+    # messages, which are in the user profile. rustc replaces the start of these
+    # paths, and uses the last option that matches.
+    $cargoHome = if ($env:CARGO_HOME) { $env:CARGO_HOME } else { Join-Path $env:USERPROFILE ".cargo" }
+    $remap = "$($env:USERPROFILE)=user", "$Repo=mynvr", "$cargoHome=cargo" | ForEach-Object { "--remap-path-prefix=$_" }
+    # Unlike RUSTFLAGS, CARGO_ENCODED_RUSTFLAGS can have paths with spaces. Cargo
+    # only uses one of them, so the flags that are already set go in there too.
+    $separator = [string][char]0x1f
+    $encoded = $env:CARGO_ENCODED_RUSTFLAGS
+    $flags = if ($encoded) { $encoded.Split([char]0x1f) } else { "$env:RUSTFLAGS".Split(" ") | Where-Object { $_ } }
+    $env:CARGO_ENCODED_RUSTFLAGS = (@($flags) + $remap | Where-Object { $_ }) -join $separator
+    try {
+        Invoke-Checked (Get-Cargo) @("build", "--release", "--locked", "--manifest-path", $manifest)
+    } finally {
+        # $null removes the variable
+        $env:CARGO_ENCODED_RUSTFLAGS = $encoded
+    }
+
     foreach ($name in "MyNVR.exe", "MyNVRConsole.exe") {
         Copy-Item (Join-Path $PSScriptRoot "mynvr\target\release\$name") (Join-Path $Folder $name)
     }
@@ -311,8 +333,10 @@ function Build-Bytecode {
     # changes the modification times that the default .pyc files compare. -s
     # keeps the path of this build out of them. The syntax warnings would be
     # about the code of some packages, such as escape sequences in strings.
+    # -B keeps Python from writing .pyc files for the modules it starts with:
+    # these have the path of this build, and compileall skips them as up to date.
     $ErrorActionPreference = "Continue"
-    & (Join-Path $FolderPython "python.exe") -I -W ignore::SyntaxWarning -m compileall -q -j 0 --invalidation-mode checked-hash -s $Folder (Join-Path $FolderPython "Lib") $FolderApp
+    & (Join-Path $FolderPython "python.exe") -B -I -W ignore::SyntaxWarning -m compileall -q -j 0 --invalidation-mode checked-hash -s $Folder (Join-Path $FolderPython "Lib") $FolderApp
     if ($LASTEXITCODE -ne 0) {
         # files that are not Python 3, which some packages ship as templates
         # or examples, cannot be imported anyway
@@ -334,7 +358,13 @@ for name in sys.argv[2:]:
 print('    loaded ' + ', '.join(sys.argv[2:]))
 '@
     $modules = @("frigate.app", "frigate_win.go2rtc_config", "numpy", "cv2", "openvino", "onnxruntime", "ai_edge_litert.interpreter", "win32api")
-    Invoke-Checked (Join-Path $FolderPython "python.exe") (@("-I", "-c", $check, $Folder) + $modules)
+    Invoke-Checked (Join-Path $FolderPython "python.exe") (@("-B", "-I", "-c", $check, $Folder) + $modules)
+}
+
+function Test-BuildPaths {
+    Write-Step "Searching the folder for paths of this computer"
+    $script = Join-Path $PSScriptRoot "standalone\check_paths.py"
+    Invoke-Checked (Join-Path $Venv "Scripts\python.exe") @("-I", $script, $Folder, $env:USERPROFILE, $Repo, $Folder)
 }
 
 function New-Zip {
@@ -358,6 +388,7 @@ Build-Launchers
 Add-Licenses
 Build-Bytecode
 Test-Folder
+Test-BuildPaths
 
 if ($Zip) {
     New-Zip

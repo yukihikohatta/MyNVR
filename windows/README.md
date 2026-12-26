@@ -283,6 +283,13 @@ programs and the web UI, mostly from the packages that they are built from.
 software, such as those for go2rtc. The script stops when a text is missing, for
 example after an update of go2rtc, and names the libraries to add there.
 
+The script keeps the paths of the computer that builds the folder, such as
+`C:\Users\<account>`, out of the programs and the compiled Python files. At the
+end it searches all files in the folder for the user profile, the checkout and
+the folder itself. When a file has one of these paths, the script names the file
+and stops before it writes the zip file. The folder stays there to look at, but
+do not pass it on.
+
 Copy or unzip the folder to a short path, such as `C:\MyNVR`. Some files of
 the Python packages have long paths, and Windows limits paths to 260 characters
 unless long paths are enabled. Then double-click `MyNVR.exe`: MyNVR runs in
