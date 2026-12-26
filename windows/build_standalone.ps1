@@ -9,8 +9,9 @@ MyNVR and its Windows runtime, ffmpeg, go2rtc, the bundled detection models
 and the built web UI into the MyNVR folder of the output directory. Then it
 compiles the Python files and builds MyNVR.exe, which runs MyNVR in the
 background with an icon next to the clock, and MyNVRConsole.exe, which runs it
-in a console, from the Rust crate in windows\mynvr. An earlier build in the
-output directory is replaced.
+in a console, from the Rust crate in windows\mynvr. The licenses of the
+libraries in the programs and the web UI go into the licenses folder. An earlier
+build in the output directory is replaced.
 
 Run windows\setup.ps1 first: this script uses what it set up and downloads
 nothing.
@@ -105,6 +106,15 @@ function Get-Match([string]$Path, [string]$Pattern) {
     return $null
 }
 
+function Get-Cargo {
+    $cargo = Get-Command cargo -ErrorAction SilentlyContinue
+    $cargo = if ($cargo) { $cargo.Source } else { Join-Path $env:USERPROFILE ".cargo\bin\cargo.exe" }
+    if (-not (Test-Path -LiteralPath $cargo)) {
+        throw "cargo was not found. Install Rust from https://rustup.rs"
+    }
+    return $cargo
+}
+
 function Test-Setup {
     Write-Step "Setup"
     $required = [ordered]@{
@@ -119,6 +129,10 @@ function Test-Setup {
         if (-not (Test-Path -LiteralPath $item.Value)) {
             throw "$($item.Key) was not found at $($item.Value). Run windows\setup.ps1 first."
         }
+    }
+    # setup.ps1 only installs them again when it also builds the web UI again
+    if (-not (Test-Path (Join-Path $Repo "web\node_modules\.package-lock.json"))) {
+        throw "web\node_modules was not found, which has the licenses of the libraries in the web UI. Run 'npm ci' in web, for example with windows\bin\node\npm.cmd."
     }
 
     $script:Version = Get-Match (Join-Path $Repo "frigate\version.py") '^VERSION = "(.+)"$'
@@ -277,16 +291,18 @@ function Build-Launchers {
     # Both are built from the Rust crate in windows\mynvr. MyNVR.exe has no
     # console and shows an icon next to the clock, MyNVRConsole.exe runs MyNVR
     # in a console. They start the Python in the folder for MyNVR's core.
-    $cargo = Get-Command cargo -ErrorAction SilentlyContinue
-    $cargo = if ($cargo) { $cargo.Source } else { Join-Path $env:USERPROFILE ".cargo\bin\cargo.exe" }
-    if (-not (Test-Path -LiteralPath $cargo)) {
-        throw "cargo was not found. Install Rust from https://rustup.rs"
-    }
     $manifest = Join-Path $PSScriptRoot "mynvr\Cargo.toml"
-    Invoke-Checked $cargo @("build", "--release", "--locked", "--manifest-path", $manifest)
+    Invoke-Checked (Get-Cargo) @("build", "--release", "--locked", "--manifest-path", $manifest)
     foreach ($name in "MyNVR.exe", "MyNVRConsole.exe") {
         Copy-Item (Join-Path $PSScriptRoot "mynvr\target\release\$name") (Join-Path $Folder $name)
     }
+}
+
+function Add-Licenses {
+    Write-Step "Licenses"
+    # With the Python of .venv, because the one in the folder would leave .pyc
+    # files with the path of this build that Build-Bytecode does not replace
+    Invoke-Checked (Join-Path $Venv "Scripts\python.exe") @("-I", (Join-Path $PSScriptRoot "standalone\licenses.py"), $Folder, (Get-Cargo))
 }
 
 function Build-Bytecode {
@@ -339,6 +355,7 @@ Copy-Python
 Copy-Packages
 Copy-MyNVR
 Build-Launchers
+Add-Licenses
 Build-Bytecode
 Test-Folder
 

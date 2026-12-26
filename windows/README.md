@@ -277,6 +277,12 @@ packs the folder into `dist\MyNVR-<version>-windows-x64.zip`, and
 about 3 GB, the zip file about 1 GB. Building again replaces the earlier build,
 so stop MyNVR first if it runs from it.
 
+The `licenses` folder in it gets the license texts of the libraries in the
+programs and the web UI, mostly from the packages that they are built from.
+`windows\standalone\licenses.toml` has the texts that do not come with the
+software, such as those for go2rtc. The script stops when a text is missing, for
+example after an update of go2rtc, and names the libraries to add there.
+
 Copy or unzip the folder to a short path, such as `C:\MyNVR`. Some files of
 the Python packages have long paths, and Windows limits paths to 260 characters
 unless long paths are enabled. Then double-click `MyNVR.exe`: MyNVR runs in

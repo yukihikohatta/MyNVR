@@ -43,6 +43,8 @@ MyNVR.exe         Runs MyNVR in the background with an icon next to the
 MyNVRConsole.exe  Runs MyNVR in a console. "MyNVRConsole.exe stop" stops it.
 app               MyNVR, its Windows runtime, ffmpeg, go2rtc, the detection
                   models and the web UI.
+licenses          The licenses of the libraries in the programs and the web UI,
+                  see Licenses below.
 python            Python 3.13 and the Python packages that MyNVR uses.
 
 MyNVR keeps its config, database, recordings, logs and certificate in
@@ -64,10 +66,20 @@ Licenses
 
 MyNVR is a modified version of Frigate and is under the MIT license in
 LICENSE.txt. "Frigate" and the Frigate logo are trademarks of Frigate, Inc.,
-which does not make or endorse MyNVR. Python is under the license in
-python\LICENSE.txt, ffmpeg under the GPL in app\windows\bin\ffmpeg\LICENSE.txt,
-go2rtc under the MIT license, and each Python package under the license in its
-.dist-info folder in python\Lib\site-packages. MyNVR.exe and MyNVRConsole.exe
-are part of MyNVR. The Rust libraries in them have their own licenses, mostly
-MIT and Apache 2.0, and are listed in windows\mynvr\Cargo.lock in the source
-code at https://github.com/yukihikohatta/MyNVR.
+which does not make or endorse MyNVR. The source code of MyNVR is at
+https://github.com/yukihikohatta/MyNVR.
+
+The other software in this folder has its own licenses:
+
+Python            python\LICENSE.txt
+Python packages   The .dist-info folder of each package in
+                  python\Lib\site-packages, or licenses\python-packages.txt for
+                  those without a license text there.
+ffmpeg            The GPL in app\windows\bin\ffmpeg\LICENSE.txt.
+                  licenses\ffmpeg.txt says where its source code is.
+go2rtc            licenses\go2rtc.txt, also for the libraries in it.
+Detection models  licenses\models.txt
+Web UI            licenses\web-ui.txt, for the libraries and the font in it.
+MyNVR.exe and     licenses\rust-libraries.txt and
+MyNVRConsole.exe  licenses\rust-standard-library.html, for the libraries in
+                  them.
