@@ -1,10 +1,9 @@
 MyNVR for Windows
-===================
+=================
 
-This folder runs MyNVR, the network video recorder, natively on Windows. It
-is an unofficial build of a Windows port of MyNVR. The MyNVR project does
-not support it, so please do not report problems with it to the MyNVR
-maintainers.
+This folder runs MyNVR, a network video recorder, natively on Windows. MyNVR is
+a modified version of Frigate. The Frigate project does not support it, so
+please do not report problems with it to the Frigate maintainers.
 
 
 Starting and stopping
@@ -13,9 +12,9 @@ Starting and stopping
 Double-click MyNVR.exe. MyNVR starts in the background, without a window,
 and shows a camera icon next to the clock. Windows may put a new icon behind
 the arrow (^) there, drag it next to the clock to keep it in view. Click the
-icon to open MyNVR in the browser, or right-click it for a menu that also
+icon to open MyNVR in its own window, or right-click it for a menu that also
 opens the log and stops MyNVR. Starting MyNVR.exe again while MyNVR runs
-opens it in the browser too.
+opens the window too.
 
 The web UI is at https://localhost:8971, and on port 8971 of this computer from
 other devices once Windows Firewall allows it. The certificate is self-signed,
@@ -40,11 +39,11 @@ What is where
 -------------
 
 MyNVR.exe         Runs MyNVR in the background with an icon next to the
-                    clock.
+                  clock.
 MyNVRConsole.exe  Runs MyNVR in a console. "MyNVRConsole.exe stop" stops it.
-app                 MyNVR, its Windows runtime, ffmpeg, go2rtc, the detection
-                    models and the web UI.
-python              Python 3.13 and the Python packages that MyNVR uses.
+app               MyNVR, its Windows runtime, ffmpeg, go2rtc, the detection
+                  models and the web UI.
+python            Python 3.13 and the Python packages that MyNVR uses.
 
 MyNVR keeps its config, database, recordings, logs and certificate in
 C:\ProgramData\MyNVR, outside this folder. To update, stop MyNVR and
@@ -63,10 +62,12 @@ MyNVRConsole.exe instead.
 Licenses
 --------
 
-MyNVR is under the MIT license in LICENSE.txt. "MyNVR" and the MyNVR logo
-are trademarks of MyNVR, Inc. Python is under the license in
+MyNVR is a modified version of Frigate and is under the MIT license in
+LICENSE.txt. "Frigate" and the Frigate logo are trademarks of Frigate, Inc.,
+which does not make or endorse MyNVR. Python is under the license in
 python\LICENSE.txt, ffmpeg under the GPL in app\windows\bin\ffmpeg\LICENSE.txt,
 go2rtc under the MIT license, and each Python package under the license in its
-.dist-info folder in python\Lib\site-packages. MyNVR.exe and
-MyNVRConsole.exe are script launchers of distlib, under the license in
-python\Lib\site-packages\pip\_vendor\distlib\LICENSE.txt.
+.dist-info folder in python\Lib\site-packages. MyNVR.exe and MyNVRConsole.exe
+are part of MyNVR. The Rust libraries in them have their own licenses, mostly
+MIT and Apache 2.0, and are listed in windows\mynvr\Cargo.lock in the source
+code at https://github.com/yukihikohatta/MyNVR.

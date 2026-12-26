@@ -18,8 +18,8 @@ This directory runs MyNVR natively on Windows, without Docker or WSL.
   [Standalone folder](#standalone-folder)). `standalone` has the README of
   that folder.
 
-This port is not supported by the MyNVR project. Please do not report
-problems with it to the MyNVR maintainers.
+MyNVR is a modified version of Frigate. The Frigate project does not support
+it, so please do not report problems with it to the Frigate maintainers.
 
 ## Requirements
 
@@ -290,7 +290,7 @@ console window of `MyNVRConsole.exe` stays open until Enter is pressed, and
 update, stop MyNVR and replace the folder.
 
 For the scheduled task in
-[Starting MyNVR with Windows](#starting-frigate-with-windows), create the
+[Starting MyNVR with Windows](#starting-mynvr-with-windows), create the
 action like this:
 
 ```powershell
@@ -307,9 +307,9 @@ New-NetFirewallRule -DisplayName "MyNVR (TCP)" -Direction Inbound -Action Allow 
 New-NetFirewallRule -DisplayName "MyNVR (UDP)" -Direction Inbound -Action Allow -Protocol UDP -LocalPort 8555 -Profile Private
 ```
 
-MyNVR's [TRADEMARK.md](../TRADEMARK.md) does not allow distributing a
-modified version of MyNVR under its name or with its logo, so the folder is
-meant for your own computers.
+Frigate's [TRADEMARK.md](../TRADEMARK.md) does not allow distributing a
+modified version of Frigate under its name or with its logo. That is why MyNVR
+has its own name and logo.
 
 ## Limitations
 
